@@ -1,0 +1,67 @@
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+@{
+    ViewData["Title"] = Localizer["Welcome"];
+}
+
+
+<div class="dashboard-page">
+    <div class="dashboard-welcome">
+        <h1>@Localizer["Welcome"], @ViewBag.FirstName 👋</h1>
+        <p class="text-muted">@Localizer["Description"]</p>
+    </div>
+
+    <div class="dashboard-stats">
+        <div class="stat-card stat-blue">
+            <div class="stat-icon"><i class="bi bi-house-door"></i></div>
+            <div class="stat-info">
+                <span class="stat-value">@ViewBag.TotalCabins</span>
+                <span class="stat-label">@Localizer["TotalCabins"]</span>
+            </div>
+        </div>
+
+        <div class="stat-card stat-green">
+            <div class="stat-icon"><i class="bi bi-check-circle"></i></div>
+            <div class="stat-info">
+                <span class="stat-value">@ViewBag.AvailableCabins</span>
+                <span class="stat-label">@Localizer["AvailableCabins"]</span>
+            </div>
+        </div>
+
+        <div class="stat-card stat-orange">
+            <div class="stat-icon"><i class="bi bi-calendar-check"></i></div>
+            <div class="stat-info">
+                <span class="stat-value">@ViewBag.TotalBookings</span>
+                <span class="stat-label">@Localizer["ActiveBookings"]</span>
+            </div>
+        </div>
+
+        <div class="stat-card stat-purple">
+            <div class="stat-icon"><i class="bi bi-people"></i></div>
+            <div class="stat-info">
+                <span class="stat-value">@ViewBag.TotalUsers</span>
+                <span class="stat-label">@Localizer["TotalUsers"]</span>
+            </div>
+        </div>
+
+        <div class="stat-card stat-teal">
+            <div class="stat-icon"><i class="bi bi-cash-stack"></i></div>
+            <div class="stat-info">
+                <span class="stat-value">@((ViewBag.TotalRevenue as decimal? ?? 0).ToString("C"))</span>
+                <span class="stat-label">@Localizer["TotalRevenue"]</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-actions">
+        <a asp-area="Admin" asp-controller="Cabins" asp-action="Index" class="btn btn-action">
+            <i class="bi bi-house-door"></i> @Localizer["ManageCabins"]
+        </a>
+        <a asp-area="Admin" asp-controller="Bookings" asp-action="Index" class="btn btn-action">
+            <i class="bi bi-calendar-check"></i> @Localizer["ManageBookings"]
+        </a>
+        <a asp-area="Admin" asp-controller="Users" asp-action="Index" class="btn btn-action">
+            <i class="bi bi-people"></i> @Localizer["ManageUsers"]
+        </a>
+    </div>
+</div>

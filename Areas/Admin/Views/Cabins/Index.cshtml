@@ -1,0 +1,38 @@
+@model IEnumerable<SmartBeachCabins.Models.Cabin>
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+
+@{
+    ViewData["Title"] = Localizer["PageTitle"];
+}
+
+<h1>@Localizer["PageTitle"]</h1>
+
+<a asp-action="Create" class="btn btn-success mb-3">@Localizer["AddNew"]</a>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Localizer["Name"]</th>
+            <th>@Localizer["Price"]</th>
+            <th>@Localizer["Capacity"]</th>
+            <th>@Localizer["Status"]</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.PricePerDay.ToString("C")</td>
+                <td>@item.Capacity</td>
+                <td>@(item.IsAvailable ? Localizer["Available"] : Localizer["NotAvailable"])</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">@Localizer["Edit"]</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">@Localizer["Delete"]</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

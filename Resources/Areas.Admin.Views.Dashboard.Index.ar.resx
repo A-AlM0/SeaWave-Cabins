@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Welcome" xml:space="preserve"><value>مرحبًا</value></data>
+  <data name="Description" xml:space="preserve"><value>من هنا تقدر تدير الكابينات والحجوزات والمستخدمين.</value></data>
+  <data name="TotalCabins" xml:space="preserve"><value>إجمالي الكابينات</value></data>
+  <data name="AvailableCabins" xml:space="preserve"><value>الكابينات المتاحة</value></data>
+  <data name="ActiveBookings" xml:space="preserve"><value>الحجوزات النشطة</value></data>
+  <data name="TotalUsers" xml:space="preserve"><value>إجمالي المستخدمين</value></data>
+  <data name="TotalRevenue" xml:space="preserve"><value>إجمالي الإيرادات</value></data>
+  <data name="ManageCabins" xml:space="preserve"><value>إدارة الكابينات</value></data>
+  <data name="ManageBookings" xml:space="preserve"><value>إدارة الحجوزات</value></data>
+  <data name="ManageUsers" xml:space="preserve"><value>إدارة المستخدمين</value></data>
+</root>

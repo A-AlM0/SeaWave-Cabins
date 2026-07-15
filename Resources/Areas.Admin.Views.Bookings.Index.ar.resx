@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="PageTitle" xml:space="preserve"><value>إدارة الحجوزات</value></data>
+  <data name="NoBookings" xml:space="preserve"><value>لا توجد حجوزات حتى الآن.</value></data>
+  <data name="Cabin" xml:space="preserve"><value>الكابينة</value></data>
+  <data name="User" xml:space="preserve"><value>المستخدم</value></data>
+  <data name="From" xml:space="preserve"><value>من</value></data>
+  <data name="To" xml:space="preserve"><value>إلى</value></data>
+  <data name="TotalPrice" xml:space="preserve"><value>السعر الإجمالي</value></data>
+  <data name="Status" xml:space="preserve"><value>الحالة</value></data>
+  <data name="Confirmed" xml:space="preserve"><value>مؤكد</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>ملغي</value></data>
+  <data name="CancelAction" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="ConfirmAction" xml:space="preserve"><value>تأكيد</value></data>
+  <data name="DeleteAction" xml:space="preserve"><value>حذف</value></data>
+  <data name="ConfirmDeleteMessage" xml:space="preserve"><value>متأكد من حذف هذا الحجز نهائيًا؟</value></data>
+</root>

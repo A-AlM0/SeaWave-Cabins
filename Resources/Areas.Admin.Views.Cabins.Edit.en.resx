@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="PageTitle" xml:space="preserve"><value>Edit Cabin</value></data>
+  <data name="Name" xml:space="preserve"><value>Cabin Name</value></data>
+  <data name="Description" xml:space="preserve"><value>Description</value></data>
+  <data name="Price" xml:space="preserve"><value>Price per Day</value></data>
+  <data name="Capacity" xml:space="preserve"><value>Capacity (people)</value></data>
+  <data name="ImageUrl" xml:space="preserve"><value>Image URL</value></data>
+  <data name="IsAvailable" xml:space="preserve"><value>Available for Booking</value></data>
+  <data name="Save" xml:space="preserve"><value>Save Changes</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
+<data name="LocationUrl" xml:space="preserve"><value>Location (Google Maps Link)</value></data>
+</root>

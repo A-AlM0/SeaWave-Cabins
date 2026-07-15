@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="PageTitle" xml:space="preserve"><value>حجز كابينة</value></data>
+  <data name="Booking" xml:space="preserve"><value>حجز</value></data>
+  <data name="PricePerDay" xml:space="preserve"><value>السعر لليوم</value></data>
+  <data name="StartDate" xml:space="preserve"><value>تاريخ البداية</value></data>
+  <data name="EndDate" xml:space="preserve"><value>تاريخ النهاية</value></data>
+  <data name="ConfirmBooking" xml:space="preserve"><value>تأكيد الحجز</value></data>
+  <data name="Cancel" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="TotalPrice" xml:space="preserve"><value>السعر الإجمالي</value></data>
+  <data name="DatesUnavailable" xml:space="preserve"><value>التواريخ غير المتاحة معطلة بالتقويم</value></data>
+</root>

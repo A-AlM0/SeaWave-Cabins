@@ -1,0 +1,46 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+@{
+    ViewData["Title"] = Localizer["PageTitle"];
+}
+
+<div class="hero-section">
+    <div class="hero-wave hero-wave-top">
+        <svg viewBox="0 0 1200 60" preserveAspectRatio="none">
+            <path d="M0,18 C100,42 200,-6 350,24 C500,54 650,6 800,30 C950,54 1050,12 1200,36 L1200,0 L0,0 Z"
+                  fill="#fffdf9"></path>
+        </svg>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <img src="~/images/logo.png" alt="SeaWave Cabins" class="hero-logo" />
+        <p class="hero-subtitle">@Localizer["HeroSubtitle"]</p>
+        <a asp-controller="Cabins" asp-action="Index" class="btn btn-hero">@Localizer["ExploreCabins"]</a>
+    </div>
+    <div class="hero-wave">
+        <svg viewBox="0 0 1200 100" preserveAspectRatio="none">
+            <path d="M0,30 C100,70 200,-10 350,40 C500,90 650,10 800,50 C950,90 1050,20 1200,60 L1200,100 L0,100 Z"
+                  fill="#fffdf9"></path>
+        </svg>
+    </div>
+</div>
+
+<div class="container mt-5">
+    <div class="row text-center">
+        <div class="col-md-4 mb-4">
+            <i class="bi bi-water feature-icon"></i>
+            <h4>@Localizer["Feature1Title"]</h4>
+            <p class="text-muted">@Localizer["Feature1Text"]</p>
+        </div>
+        <div class="col-md-4 mb-4">
+            <i class="bi bi-calendar-check feature-icon"></i>
+            <h4>@Localizer["Feature2Title"]</h4>
+            <p class="text-muted">@Localizer["Feature2Text"]</p>
+        </div>
+        <div class="col-md-4 mb-4">
+            <i class="bi bi-shield-check feature-icon"></i>
+            <h4>@Localizer["Feature3Title"]</h4>
+            <p class="text-muted">@Localizer["Feature3Text"]</p>
+        </div>
+    </div>
+</div>

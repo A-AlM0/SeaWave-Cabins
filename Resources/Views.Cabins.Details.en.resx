@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Price" xml:space="preserve"><value>Price</value></data>
+  <data name="PerDay" xml:space="preserve"><value>/ day</value></data>
+  <data name="Capacity" xml:space="preserve"><value>Capacity</value></data>
+  <data name="People" xml:space="preserve"><value>people</value></data>
+  <data name="Status" xml:space="preserve"><value>Status</value></data>
+  <data name="Available" xml:space="preserve"><value>Available</value></data>
+  <data name="NotAvailable" xml:space="preserve"><value>Not Available</value></data>
+  <data name="BookNow" xml:space="preserve"><value>Book Now</value></data>
+  <data name="LoginToBook" xml:space="preserve"><value>Login to Book</value></data>
+  <data name="Back" xml:space="preserve"><value>Back</value></data>
+  <data name="ViewOnMap" xml:space="preserve"><value>View on Map</value></data>
+<data name="AdminCannotBook" xml:space="preserve"><value>Admins cannot make bookings</value></data>
+</root>

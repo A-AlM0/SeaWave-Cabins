@@ -1,0 +1,117 @@
+@model IEnumerable<SmartBeachCabins.Models.Booking>
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+@{
+    ViewData["Title"] = Localizer["PageTitle"];
+}
+
+@Html.AntiForgeryToken()
+
+<div class="my-bookings-page">
+    <h1 class="page-title">@Localizer["PageTitle"]</h1>
+
+    @if (!Model.Any())
+    {
+        <div class="empty-state">
+            <i class="bi bi-calendar-x"></i>
+            <p>@Localizer["NoBookings"]</p>
+            <a asp-controller="Cabins" asp-action="Index" class="btn btn-book">@Localizer["ExploreCabins"]</a>
+        </div>
+    }
+    else
+    {
+        <div class="bookings-list">
+            @foreach (var item in Model)
+            {
+                <div class="booking-item-card" id="row-@item.Id">
+
+                    <div class="booking-col booking-col-info">
+                        <a asp-controller="Cabins" asp-action="Details" asp-route-id="@item.Cabin?.Id"
+                           class="booking-item-title">
+                            @item.Cabin?.Name
+                        </a>
+                        @if (!string.IsNullOrEmpty(item.Cabin?.LocationUrl))
+                        {
+                            <a href="@item.Cabin.LocationUrl" target="_blank" class="booking-item-location">
+                                <i class="bi bi-geo-alt-fill"></i> @Localizer["ViewOnMap"]
+                            </a>
+                        }
+                        <span
+                            class="badge-status status-cell @(item.Status == "Confirmed" ? "badge-available" : "badge-unavailable")">
+                            @(item.Status == "Confirmed" ? Localizer["Confirmed"] : Localizer["Cancelled"])
+                        </span>
+                    </div>
+
+                    <div class="booking-col booking-col-dates">
+                        <div class="date-block">
+                            <span class="date-label">@Localizer["From"]</span>
+                            <span class="date-value">@item.StartDate.ToString("yyyy-MM-dd")</span>
+                        </div>
+                        <i class="bi bi-arrow-left booking-arrow"></i>
+                        <div class="date-block">
+                            <span class="date-label">@Localizer["To"]</span>
+                            <span class="date-value">@item.EndDate.ToString("yyyy-MM-dd")</span>
+                        </div>
+                    </div>
+
+                    <div class="booking-col booking-col-price">
+                        <span class="booking-item-price">@item.TotalPrice.ToString("C")</span>
+                        <span class="action-cell">
+                            @if (item.Status == "Confirmed")
+                            {
+                                <button type="button" class="btn btn-sm btn-cancel-booking cancel-booking-btn" data-id="@item.Id">
+                                    @Localizer["CancelBooking"]
+                                </button>
+                            }
+                        </span>
+                    </div>
+
+                </div>
+            }
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        const cancelledText = '@Localizer["Cancelled"]';
+
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('.cancel-booking-btn').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const bookingId = this.getAttribute('data-id');
+                    const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+
+                    fetch('/Bookings/Cancel/' + bookingId, {
+                        method: 'POST',
+                        headers: {
+                            'RequestVerificationToken': token
+                        }
+                    })
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.success) {
+                                const row = document.getElementById('row-' + bookingId);
+                                const statusCell = row.querySelector('.status-cell');
+                                const actionCell = row.querySelector('.action-cell');
+
+                                statusCell.className = 'badge-status status-cell badge-unavailable';
+                                statusCell.textContent = cancelledText;
+                                actionCell.innerHTML = '';
+
+                                row.style.transition = 'background-color 0.5s ease';
+                                row.style.backgroundColor = '#fff0f0';
+                                setTimeout(() => { row.style.backgroundColor = ''; }, 1000);
+                            } else {
+                                alert(data.message || 'Error');
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error:', error);
+                            alert('Connection error');
+                        });
+                });
+            });
+        });
+    </script>
+}

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="PageTitle" xml:space="preserve"><value>Home</value></data>
+  <data name="HeroSubtitle" xml:space="preserve"><value>Relax, Book, and Enjoy Your Perfect Beach Escape</value></data>
+  <data name="ExploreCabins" xml:space="preserve"><value>Explore Cabins</value></data>
+  <data name="Feature1Title" xml:space="preserve"><value>Beachfront Cabins</value></data>
+  <data name="Feature1Text" xml:space="preserve"><value>Handpicked cabins with stunning ocean views.</value></data>
+  <data name="Feature2Title" xml:space="preserve"><value>Easy Booking</value></data>
+  <data name="Feature2Text" xml:space="preserve"><value>Book your stay in just a few clicks.</value></data>
+<data name="Feature3Title" xml:space="preserve"><value>Secure &amp; Reliable</value></data>  <data name="Feature3Text" xml:space="preserve"><value>Your reservations are safe and guaranteed.</value></data>
+</root>

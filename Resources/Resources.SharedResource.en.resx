@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="DashboardTitle" xml:space="preserve"><value>Control Panel</value></data>
+  <data name="Home" xml:space="preserve"><value>Home</value></data>
+  <data name="ManageUsers" xml:space="preserve"><value>Manage Users</value></data>
+  <data name="ManageCabins" xml:space="preserve"><value>Manage Cabins</value></data>
+  <data name="ManageBookings" xml:space="preserve"><value>Manage Bookings</value></data>
+  <data name="BackToSite" xml:space="preserve"><value>Back to Site</value></data>
+</root>

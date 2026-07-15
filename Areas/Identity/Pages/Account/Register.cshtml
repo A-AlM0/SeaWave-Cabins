@@ -1,0 +1,133 @@
+﻿@page
+@model RegisterModel
+@using System.Globalization
+
+@{
+    var currentCulture = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+    ViewData["Title"] = currentCulture == "ar" ? "إنشاء حساب" : "Create Account";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="@(currentCulture == "ar" ? "ar" : "en")" dir="@(currentCulture == "ar" ? "rtl" : "ltr")">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - SeaWave Cabins</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+</head>
+
+<body>
+
+    <div class="lang-switch-floating">
+        <form asp-area="" asp-controller="Home" asp-action="SetLanguage" asp-route-culture="ar"
+              asp-route-returnUrl="@HttpContext.Request.Path" method="post" class="d-inline">
+            <button type="submit"
+                    class="btn btn-sm btn-lang @(currentCulture == "ar" ? "active-lang" : "")">عربي</button>
+        </form>
+        <form asp-area="" asp-controller="Home" asp-action="SetLanguage" asp-route-culture="en"
+              asp-route-returnUrl="@HttpContext.Request.Path" method="post" class="d-inline">
+            <button type="submit"
+                    class="btn btn-sm btn-lang @(currentCulture == "en" ? "active-lang" : "")">English</button>
+        </form>
+    </div>
+
+    <div class="auth-page">
+        <div class="auth-card auth-card-wide">
+            <img src="~/images/logodark.png" alt="SeaWave Cabins" class="auth-logo" />
+
+            <h2 class="auth-title">
+                @(currentCulture == "ar" ? "أنشئ حسابك" : "Create Account")
+            </h2>
+            <p class="auth-subtitle">
+                @(currentCulture == "ar" ? "انضم إلينا وابدأ رحلتك للشاطئ" : "Join us and start your beach journey")
+            </p>
+
+            <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-floating mb-3">
+                            <input asp-for="Input.FirstName" class="form-control" aria-required="true"
+                                   placeholder="First Name" />
+                            <label asp-for="Input.FirstName">
+                                @(currentCulture == "ar" ? "الاسم الأول" : "First Name")
+                            </label>
+                            <span asp-validation-for="Input.FirstName" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-floating mb-3">
+                            <input asp-for="Input.LastName" class="form-control" aria-required="true"
+                                   placeholder="Last Name" />
+                            <label asp-for="Input.LastName">
+                                @(currentCulture == "ar" ? "اسم العائلة" : "Last Name")
+                            </label>
+                            <span asp-validation-for="Input.LastName" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input asp-for="Input.PhoneNumber" class="form-control" aria-required="true" placeholder="Phone" />
+                    <label asp-for="Input.PhoneNumber">
+                        @(currentCulture == "ar" ? "رقم الجوال" : "Phone Number")
+                    </label>
+                    <span asp-validation-for="Input.PhoneNumber" class="text-danger"></span>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true"
+                           placeholder="name@example.com" />
+                    <label asp-for="Input.Email">
+                        @(currentCulture == "ar" ? "البريد الإلكتروني" : "Email")
+                    </label>
+                    <span asp-validation-for="Input.Email" class="text-danger"></span>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-floating mb-3">
+                            <input asp-for="Input.Password" class="form-control" autocomplete="new-password"
+                                   aria-required="true" placeholder="Password" />
+                            <label asp-for="Input.Password">
+                                @(currentCulture == "ar" ? "كلمة المرور" : "Password")
+                            </label>
+                            <span asp-validation-for="Input.Password" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-floating mb-3">
+                            <input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password"
+                                   aria-required="true" placeholder="Confirm Password" />
+                            <label asp-for="Input.ConfirmPassword">
+                                @(currentCulture == "ar" ? "تأكيد كلمة المرور" : "Confirm Password")
+                            </label>
+                            <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="registerSubmit" type="submit" class="w-100 btn btn-auth mb-3">
+                    @(currentCulture == "ar" ? "إنشاء الحساب" : "Create Account")
+                </button>
+
+                <div class="auth-links">
+                    <a asp-page="./Login" asp-route-returnUrl="@Model.ReturnUrl">
+                        @(currentCulture == "ar" ? "لديك حساب بالفعل؟ سجل دخولك" : "Already have an account? Sign in")
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+</body>
+
+</html>

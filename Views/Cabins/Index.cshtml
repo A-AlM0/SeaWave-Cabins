@@ -1,0 +1,73 @@
+@model IEnumerable<SmartBeachCabins.Models.Cabin>
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+
+@{
+    ViewData["Title"] = Localizer["PageTitle"];
+}
+
+<h1 class="mb-5">@Localizer["PageTitle"]</h1>
+
+<div class="row">
+    @foreach (var item in Model)
+    {
+        <div class="col-12 mb-4">
+            <div class="cabin-card">
+                <svg class="sun-rays" width="100" height="100" viewBox="0 0 100 100">
+                    <path d="M 55 80 A 25 25 0 0 1 80 55" fill="none" stroke="#ffc93d" stroke-width="3" />
+                    <g stroke="#ffc93d" stroke-width="4" stroke-linecap="round">
+                        <line x1="45" y1="80" x2="20" y2="80" />
+                        <line x1="47.7" y1="66.6" x2="24.6" y2="57.0" />
+                        <line x1="55.3" y1="55.3" x2="37.6" y2="37.6" />
+                        <line x1="66.6" y1="47.7" x2="57.0" y2="24.6" />
+                        <line x1="80" y1="45" x2="80" y2="20" />
+                    </g>
+                </svg>
+                <svg class="wave-lines" width="100" height="60" viewBox="0 0 100 60">
+                    <g fill="none" stroke="#4a9bb5" stroke-width="4" stroke-linecap="round">
+                        <path d="M 0 45 Q 25 32, 50 40 T 100 30" />
+                        <path d="M 0 33 Q 25 20, 50 28 T 100 18" />
+                        <path d="M 0 21 Q 25 8, 50 16 T 100 6" />
+                    </g>
+                </svg>
+
+                <div class="cabin-card-inner card">
+                    <div class="row g-0">
+                        <div class="col-md-4">
+                            @if (!string.IsNullOrEmpty(item.ImageUrl))
+                            {
+                                <img src="@item.ImageUrl" class="cabin-horizontal-img" alt="@item.Name" />
+                            }
+                        </div>
+                        <div class="col-md-8">
+                            <div class="card-body cabin-list-body">
+                                <div class="cabin-list-top">
+                                    <h5 class="card-title cabin-list-title">@item.Name</h5>
+                                    <p class="card-text cabin-list-desc">@item.Description</p>
+                                </div>
+
+                                <div class="cabin-list-bottom">
+                                    <span class="cabin-list-price">
+                                        @item.PricePerDay.ToString("C") <small>/ @Localizer["PerDay"]</small>
+                                    </span>
+
+                                    <div class="cabin-list-actions">
+                                        @if (!string.IsNullOrEmpty(item.LocationUrl))
+                                        {
+                                            <a href="@item.LocationUrl" target="_blank" class="btn btn-map">
+                                                <i class="bi bi-geo-alt-fill"></i> @Localizer["ViewOnMap"]
+                                            </a>
+                                        }
+                                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-primary">
+                                            @Localizer["Details"]
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

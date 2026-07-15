@@ -1,0 +1,48 @@
+@model List<(SmartBeachCabins.Models.ApplicationUser User, IList<string> Roles)>
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+
+@{
+    ViewData["Title"] = Localizer["PageTitle"];
+}
+
+<h1>@Localizer["PageTitle"]</h1>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Localizer["Name"]</th>
+            <th>@Localizer["Email"]</th>
+            <th>@Localizer["PhoneNumber"]</th>
+            <th>@Localizer["Role"]</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.User.FirstName @item.User.LastName</td>
+                <td>@item.User.Email</td>
+                <td>@(string.IsNullOrEmpty(item.User.PhoneNumber) ? "-" : item.User.PhoneNumber)</td>
+                <td>
+                    @foreach (var role in item.Roles)
+                    {
+                        <span class="badge bg-secondary">@role</span>
+                    }
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.User.Id" class="btn btn-sm btn-warning">تعديل</a>
+                    <form asp-action="Delete" asp-route-id="@item.User.Id" method="post" style="display:inline"
+                          onsubmit="return confirm('متأكد من حذف هذا المستخدم؟');">
+                        <button type="submit" class="btn btn-sm btn-danger">حذف</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

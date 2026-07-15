@@ -1,0 +1,183 @@
+@model IEnumerable<SmartBeachCabins.Models.Booking>
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+
+@{
+    ViewData["Title"] = Localizer["PageTitle"];
+}
+
+@Html.AntiForgeryToken()
+
+<h1>@Localizer["PageTitle"]</h1>
+
+@if (!Model.Any())
+{
+    <p>@Localizer["NoBookings"]</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>@Localizer["Cabin"]</th>
+                <th>@Localizer["User"]</th>
+                <th>@Localizer["From"]</th>
+                <th>@Localizer["To"]</th>
+                <th>@Localizer["TotalPrice"]</th>
+                <th>@Localizer["Status"]</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr id="row-@item.Id">
+                    <td>@item.Cabin?.Name</td>
+                    <td>
+                        @item.User?.FirstName @item.User?.LastName
+                        <br />
+                        <small class="text-muted">@item.User?.Email</small>
+                        <br />
+                        <small class="text-muted">@(string.IsNullOrEmpty(item.User?.PhoneNumber) ? "-" :
+                                                                            item.User.PhoneNumber)</small>
+                        </td>
+                        <td>@item.StartDate.ToString("yyyy-MM-dd")</td>
+                        <td>@item.EndDate.ToString("yyyy-MM-dd")</td>
+                        <td>@item.TotalPrice.ToString("C")</td>
+                        <td class="status-cell">
+                            @if (item.Status == "Confirmed")
+                            {
+                                <span class="badge bg-success">@Localizer["Confirmed"]</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">@Localizer["Cancelled"]</span>
+                            }
+                        </td>
+                        <td class="action-cell">
+                            @if (item.Status == "Confirmed")
+                            {
+                                <button type="button" class="btn btn-sm btn-outline-warning cancel-btn"
+                                        data-id="@item.Id">@Localizer["CancelAction"]</button>
+                            }
+                            else
+                            {
+                                <button type="button" class="btn btn-sm btn-outline-success confirm-btn"
+                                        data-id="@item.Id">@Localizer["ConfirmAction"]</button>
+                            }
+                            <button type="button" class="btn btn-sm btn-outline-danger delete-btn"
+                                    data-id="@item.Id">@Localizer["DeleteAction"]</button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+
+    <!-- Modal تأكيد الحذف -->
+    <div class="modal fade" id="deleteModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">@Localizer["ConfirmDeleteMessage"]</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary"
+                            data-bs-dismiss="modal">@Localizer["CancelAction"]</button>
+                    <button type="button" class="btn btn-danger" id="confirmDeleteBtn">@Localizer["DeleteAction"]</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @section Scripts {
+        <script>
+            const confirmedText = '@Localizer["Confirmed"]';
+            const cancelledText = '@Localizer["Cancelled"]';
+            const cancelActionText = '@Localizer["CancelAction"]';
+            const confirmActionText = '@Localizer["ConfirmAction"]';
+            const deleteActionText = '@Localizer["DeleteAction"]';
+
+            const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+            let bookingIdToDelete = null;
+            const deleteModal = new bootstrap.Modal(document.getElementById('deleteModal'));
+
+            function updateRow(id, newStatus) {
+                const row = document.getElementById('row-' + id);
+                const statusCell = row.querySelector('.status-cell');
+                const actionCell = row.querySelector('.action-cell');
+
+                if (newStatus === 'Confirmed') {
+                    statusCell.innerHTML = '<span class="badge bg-success">' + confirmedText + '</span>';
+                    actionCell.querySelector('.cancel-btn, .confirm-btn').outerHTML =
+                        '<button type="button" class="btn btn-sm btn-outline-warning cancel-btn" data-id="' + id + '">' + cancelActionText + '</button>';
+                } else {
+                    statusCell.innerHTML = '<span class="badge bg-danger">' + cancelledText + '</span>';
+                    actionCell.querySelector('.cancel-btn, .confirm-btn').outerHTML =
+                        '<button type="button" class="btn btn-sm btn-outline-success confirm-btn" data-id="' + id + '">' + confirmActionText + '</button>';
+                }
+
+                row.style.transition = 'background-color 0.5s ease';
+                row.style.backgroundColor = '#fff3cd';
+                setTimeout(() => { row.style.backgroundColor = ''; }, 1000);
+
+                attachRowListeners();
+            }
+
+            function attachRowListeners() {
+                document.querySelectorAll('.cancel-btn').forEach(btn => {
+                    btn.onclick = function () {
+                        const id = this.getAttribute('data-id');
+                        fetch('/Admin/Bookings/Cancel/' + id, {
+                            method: 'POST',
+                            headers: { 'RequestVerificationToken': token }
+                        })
+                            .then(res => res.json())
+                            .then(data => { if (data.success) updateRow(id, 'Cancelled'); });
+                    };
+                });
+
+                document.querySelectorAll('.confirm-btn').forEach(btn => {
+                    btn.onclick = function () {
+                        const id = this.getAttribute('data-id');
+                        fetch('/Admin/Bookings/Confirm/' + id, {
+                            method: 'POST',
+                            headers: { 'RequestVerificationToken': token }
+                        })
+                            .then(res => res.json())
+                            .then(data => {
+                                if (data.success) {
+                                    updateRow(id, 'Confirmed');
+                                } else {
+                                    alert(data.message);
+                                }
+                            });
+                    };
+                });
+
+                document.querySelectorAll('.delete-btn').forEach(btn => {
+                    btn.onclick = function () {
+                        bookingIdToDelete = this.getAttribute('data-id');
+                        deleteModal.show();
+                    };
+                });
+            }
+
+            document.getElementById('confirmDeleteBtn').addEventListener('click', function () {
+                fetch('/Admin/Bookings/Delete/' + bookingIdToDelete, {
+                    method: 'POST',
+                    headers: { 'RequestVerificationToken': token }
+                })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.success) {
+                            document.getElementById('row-' + bookingIdToDelete).remove();
+                            deleteModal.hide();
+                        }
+                    });
+            });
+
+            attachRowListeners();
+        </script>
+    }

@@ -1,0 +1,95 @@
+﻿@page
+@model LoginModel
+@using System.Globalization
+
+@{
+    var currentCulture = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+    ViewData["Title"] = currentCulture == "ar" ? "تسجيل الدخول" : "Sign In";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="@(currentCulture == "ar" ? "ar" : "en")" dir="@(currentCulture == "ar" ? "rtl" : "ltr")">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - SeaWave Cabins</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+</head>
+
+<body>
+
+    <div class="lang-switch-floating">
+        <form asp-area="" asp-controller="Home" asp-action="SetLanguage" asp-route-culture="ar"
+              asp-route-returnUrl="@HttpContext.Request.Path" method="post" class="d-inline">
+            <button type="submit"
+                    class="btn btn-sm btn-lang @(currentCulture == "ar" ? "active-lang" : "")">عربي</button>
+        </form>
+        <form asp-area="" asp-controller="Home" asp-action="SetLanguage" asp-route-culture="en"
+              asp-route-returnUrl="@HttpContext.Request.Path" method="post" class="d-inline">
+            <button type="submit"
+                    class="btn btn-sm btn-lang @(currentCulture == "en" ? "active-lang" : "")">English</button>
+        </form>
+    </div>
+
+    <div class="auth-page">
+        <div class="auth-card">
+            <img src="~/images/logodark.png" alt="SeaWave Cabins" class="auth-logo" />
+
+            <h2 class="auth-title">
+                @(currentCulture == "ar" ? "مرحبًا بعودتك" : "Welcome Back")
+            </h2>
+            <p class="auth-subtitle">
+                @(currentCulture == "ar" ? "سجل دخولك للمتابعة" : "Sign in to continue")
+            </p>
+
+            <form id="account" method="post">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                <div class="form-floating mb-3">
+                    <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true"
+                           placeholder="name@example.com" />
+                    <label asp-for="Input.Email">
+                        @(currentCulture == "ar" ? "البريد الإلكتروني" : "Email")
+                    </label>
+                    <span asp-validation-for="Input.Email" class="text-danger"></span>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input asp-for="Input.Password" class="form-control" autocomplete="current-password"
+                           aria-required="true" placeholder="password" />
+                    <label asp-for="Input.Password">
+                        @(currentCulture == "ar" ? "كلمة المرور" : "Password")
+                    </label>
+                    <span asp-validation-for="Input.Password" class="text-danger"></span>
+                </div>
+
+                <div class="form-check mb-3 text-start">
+                    <input class="form-check-input" asp-for="Input.RememberMe" />
+                    <label asp-for="Input.RememberMe" class="form-check-label">
+                        @(currentCulture == "ar" ? "تذكرني" : "Remember me")
+                    </label>
+                </div>
+
+                <button id="login-submit" type="submit" class="w-100 btn btn-auth mb-3">
+                    @(currentCulture == "ar" ? "تسجيل الدخول" : "Sign In")
+                </button>
+
+                <div class="auth-links">
+                    <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl">
+                        @(currentCulture == "ar" ? "ليس لديك حساب؟ سجل الآن" : "Don't have an account? Register")
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+</body>
+
+</html>

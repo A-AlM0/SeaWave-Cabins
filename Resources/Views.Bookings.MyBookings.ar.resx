@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="PageTitle" xml:space="preserve"><value>حجوزاتي</value></data>
+  <data name="NoBookings" xml:space="preserve"><value>لا توجد حجوزات حتى الآن.</value></data>
+  <data name="Cabin" xml:space="preserve"><value>الكابينة</value></data>
+  <data name="From" xml:space="preserve"><value>من</value></data>
+  <data name="To" xml:space="preserve"><value>إلى</value></data>
+  <data name="TotalPrice" xml:space="preserve"><value>السعر الإجمالي</value></data>
+  <data name="Status" xml:space="preserve"><value>الحالة</value></data>
+  <data name="Confirmed" xml:space="preserve"><value>مؤكد</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>ملغي</value></data>
+ <data name="ExploreCabins" xml:space="preserve"><value>تصفح الكابينات</value></data>
+  <data name="CancelBooking" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="ViewOnMap" xml:space="preserve"><value>الموقع على الخريطة</value></data>
+</root>

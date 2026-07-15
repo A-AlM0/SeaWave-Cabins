@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="PageTitle" xml:space="preserve"><value>الرئيسية</value></data>
+  <data name="HeroSubtitle" xml:space="preserve"><value>استرخِ، احجز، واستمتع بهروبك المثالي إلى الشاطئ</value></data>
+  <data name="ExploreCabins" xml:space="preserve"><value>تصفح الكابينات</value></data>
+  <data name="Feature1Title" xml:space="preserve"><value>كابينات على الشاطئ</value></data>
+  <data name="Feature1Text" xml:space="preserve"><value>كابينات مختارة بعناية بإطلالات ساحرة على البحر.</value></data>
+  <data name="Feature2Title" xml:space="preserve"><value>حجز سهل</value></data>
+<data name="Feature2Text" xml:space="preserve"><value>احجز إقامتك خلال لحظات قليلة.</value></data>  <data name="Feature3Title" xml:space="preserve"><value>آمن وموثوق</value></data>
+  <data name="Feature3Text" xml:space="preserve"><value>حجوزاتك محمية ومضمونة بالكامل.</value></data>
+</root>

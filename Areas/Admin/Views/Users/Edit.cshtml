@@ -1,0 +1,59 @@
+@model SmartBeachCabins.Models.ApplicationUser
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+
+@{
+    ViewData["Title"] = Localizer["PageTitle"];
+    var allRoles = ViewBag.AllRoles as List<string>;
+    var currentRole = ViewBag.CurrentRole as string;
+}
+
+<h1>@Localizer["PageTitle"]</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit" method="post">
+            <input type="hidden" name="id" value="@Model.Id" />
+
+            <div class="form-group mb-3">
+                <label>@Localizer["FirstName"]</label>
+                <input name="firstName" class="form-control" value="@Model.FirstName" />
+            </div>
+
+            <div class="form-group mb-3">
+                <label>@Localizer["LastName"]</label>
+                <input name="lastName" class="form-control" value="@Model.LastName" />
+            </div>
+
+            <div class="form-group mb-3">
+                <label>@Localizer["Email"]</label>
+                <input class="form-control" value="@Model.Email" disabled />
+            </div>
+
+            <div class="form-group mb-3">
+                <label>@Localizer["PhoneNumber"]</label>
+                <input name="phoneNumber" class="form-control" value="@Model.PhoneNumber" />
+            </div>
+
+            <div class="form-group mb-3">
+                <label>@Localizer["Role"]</label>
+                <select name="role" class="form-control">
+                    @foreach (var r in allRoles)
+                    {
+                        if (r == currentRole)
+                        {
+                            <option value="@r" selected>@r</option>
+                        }
+                        else
+                        {
+                            <option value="@r">@r</option>
+                        }
+                    }
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">@Localizer["Save"]</button>
+            <a asp-action="Index" class="btn btn-secondary">@Localizer["Cancel"]</a>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,131 @@
+@model SmartBeachCabins.Models.Booking
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+@{
+    var cabin = ViewBag.Cabin as SmartBeachCabins.Models.Cabin;
+    ViewData["Title"] = Localizer["PageTitle"];
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+<div class="booking-page">
+    <div class="booking-card">
+
+        <div class="booking-cabin-preview">
+            @if (!string.IsNullOrEmpty(cabin.ImageUrl))
+            {
+                <img src="@cabin.ImageUrl" alt="@cabin.Name" class="booking-cabin-img" />
+            }
+            <div class="booking-cabin-overlay">
+                <h1 class="booking-title">@cabin.Name</h1>
+                <p class="booking-price"><i class="bi bi-cash-coin"></i> @cabin.PricePerDay.ToString("C")
+                    @Localizer["PricePerDay"]</p>
+                </div>
+            </div>
+
+            <div class="booking-body">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                <form asp-action="Create">
+                    <input type="hidden" asp-for="CabinId" value="@cabin.Id" />
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label asp-for="StartDate" class="booking-label">
+                                    <i class="bi bi-calendar-check"></i> @Localizer["StartDate"]
+                                </label>
+                                <input asp-for="StartDate" id="startDate" class="form-control booking-date-input"
+                                       autocomplete="off" value="@Model.StartDate.ToString("yyyy-MM-dd")" />
+                                <span asp-validation-for="StartDate" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label asp-for="EndDate" class="booking-label">
+                                    <i class="bi bi-calendar-x"></i> @Localizer["EndDate"]
+                                </label>
+                                <input asp-for="EndDate" id="endDate" class="form-control booking-date-input"
+                                       autocomplete="off" value="@Model.EndDate.ToString("yyyy-MM-dd")" />
+                                <span asp-validation-for="EndDate" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="booking-legend">
+                        <span class="legend-dot legend-unavailable"></span> @Localizer["DatesUnavailable"]
+                    </div>
+
+                    <div class="booking-summary" id="bookingSummary" style="display:none;">
+                        <div class="summary-row">
+                            <span>@Localizer["StartDate"]</span>
+                            <strong id="summaryStart"></strong>
+                        </div>
+                        <div class="summary-row">
+                            <span>@Localizer["EndDate"]</span>
+                            <strong id="summaryEnd"></strong>
+                        </div>
+                        <div class="summary-row summary-total">
+                            <span>@Localizer["TotalPrice"]</span>
+                            <strong id="summaryTotal"></strong>
+                        </div>
+                    </div>
+
+                    <div class="booking-actions">
+                        <button type="submit" class="btn btn-book">@Localizer["ConfirmBooking"]</button>
+                        <a asp-controller="Cabins" asp-action="Index" class="btn btn-back">@Localizer["Cancel"]</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    @section Scripts {
+        <partial name="_ValidationScriptsPartial" />
+        <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+        <script>
+            const pricePerDay = @cabin.PricePerDay.ToString("F2", System.Globalization.CultureInfo.InvariantCulture);
+            let startPicker, endPicker;
+
+            function updateSummary() {
+            const start = document.getElementById('startDate').value;
+            const end = document.getElementById('endDate').value;
+
+            if (start && end) {
+            const startD = new Date(start);
+            const endD = new Date(end);
+            const days = Math.round((endD - startD) / (1000 * 60 * 60 * 24));
+
+            if (days > 0) {
+            document.getElementById('summaryStart').textContent = start;
+            document.getElementById('summaryEnd').textContent = end;
+            document.getElementById('summaryTotal').textContent = (days * pricePerDay).toFixed(2);
+            document.getElementById('bookingSummary').style.display = 'block';
+            } else {
+            document.getElementById('bookingSummary').style.display = 'none';
+            }
+            }
+            }
+
+            fetch('/Bookings/GetBookedDates?cabinId=@cabin.Id')
+            .then(response => response.json())
+            .then(bookedRanges => {
+            const disabledRanges = bookedRanges.map(r => ({ from: r.start, to: r.end }));
+
+            startPicker = flatpickr("#startDate", {
+            dateFormat: "Y-m-d",
+            minDate: "today",
+            disable: disabledRanges,
+            onChange: updateSummary
+            });
+
+            endPicker = flatpickr("#endDate", {
+            dateFormat: "Y-m-d",
+            minDate: "today",
+            disable: disabledRanges,
+            onChange: updateSummary
+            });
+            });
+        </script>
+    }
